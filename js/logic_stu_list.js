@@ -52,10 +52,6 @@ window.logicStuList = {
         } else {
             console.error("❌ 渲染失败：未找到容器或模板！");
         }
-		logicUtils.showToastHTML(`
-				<div class="cm-toast-title">新建全局活动成功！</div>
-				<div class="cm-toast-sub">已同步至当前所有激活的班级系统</div>
-			`);
     },
 
     // 渲染学生列表
