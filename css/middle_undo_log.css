@@ -1,0 +1,219 @@
+/* =========================================
+   撤销日志页面专属样式 (前缀 undoLog_)
+   ========================================= */
+
+/* 核心包裹区：双栏布局 */
+.undoLog_wrapper {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+}
+
+/* ================= 顶部 ================= */
+.undoLog_title_group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.undoLog_page_title {
+    font-size: 16px;
+    color: var(--text-main);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+}
+
+.undoLog_date_picker {
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid #E8D6CA;
+    border-radius: 8px;
+    background: #FFF;
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.undoLog_date_picker::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+/* ================= 左侧：科目列表 ================= */
+.undoLog_sidebar {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; /* 👈 关键修改：去掉内边距 */
+    overflow: hidden; /* 保证圆角不被破坏 */
+}
+
+.undoLog_sidebar_header {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* 👇 完美表头核心样式 */
+    height: 61px;
+    padding: 0 20px;
+    background-color: #FFF5E6; /* 👈 奶茶色底色 */
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+
+
+/* ================= 右侧：表格区域 ================= */
+.undoLog_main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; /* 👈 关键修改：去掉内边距 */
+    overflow: hidden;
+}
+
+/* ================= 右侧：表头与列表区域 ================= */
+.undoLog_main_header {
+    display: flex;
+    align-items: center;
+    /* 去掉 justify-content: space-between，让子元素的 width 自动撑开对齐 */
+    
+    height: 61px;
+    padding: 0 20px; /* 左右内边距 */
+    background-color: #FFF5E6; 
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    
+    /* 表头文字样式 */
+    color: #E65100;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.undoLog_current_task {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--text-main);
+}
+
+.undoLog_stat_text {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-sub);
+}
+
+.undoLog_stat_text span {
+    color: #E65100;
+}
+
+/* ================= 表格 ================= */
+.undoLog_table_wrap {
+    flex: 1;
+    overflow: auto;
+    background: #FFFFFF;
+    /* 取消原来的 padding: 20px，让列表行能占满整行 */
+    padding: 0; 
+}
+
+.undoLog_task_item.undoLog_active .undoLog_task_name {
+    color: #E65100;
+}
+.undoLog_content_col {
+    font-weight: normal;
+    color: var(--text-main);
+}
+
+/* 滚动条细一点 */
+.undoLog_table_wrap::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.undoLog_table_wrap::-webkit-scrollbar-thumb {
+    background: #EFD9CA;
+    border-radius: 10px;
+}
+
+.undoLog_table_wrap::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ================= 右侧表头文案微调 ================= */
+.undoLog_current_info {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-sub);
+}
+
+.undoLog_current_info span {
+    color: var(--text-main);
+    margin-left: 8px;
+}
+
+.undoLog_content_col {
+    color: #666;
+    font-style: italic;
+}
+
+/* ================= 新版 DIV 列表样式 ================= */
+.undoLog_list_body {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 760px; /* 保证不被过度挤压 */
+}
+
+/* 每一行 */
+.undoLog_list_row {
+    display: flex;
+    align-items: center;
+    padding: 0 20px; /* 这里的 padding 必须和表头 .undoLog_main_header 保持一致 */
+    border-bottom: 1px solid #FFF0E5;
+    background: #FFFFFF;
+    transition: background-color 0.2s;
+}
+
+.undoLog_list_row:hover {
+    background: #FFFBF7;
+}
+
+/* 单元格基础样式 */
+.undoLog_list_cell {
+    padding: 16px 0;
+    font-size: 14px;
+    color: var(--text-main);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* 文字超出显示省略号 */
+}
+
+/* 统一列宽：确保表头和内容列完美对齐 */
+.undoLog_col_name     { width: 15%; flex-shrink: 0; }
+.undoLog_col_submit   { width: 18%; flex-shrink: 0; }
+.undoLog_col_subject  { width: 15%; flex-shrink: 0; }
+.undoLog_col_content  { width: 20%; flex-shrink: 0; }
+.undoLog_col_revoke   { width: 17%; flex-shrink: 0; }
+.undoLog_col_operator { width: 15%; flex-shrink: 0; }

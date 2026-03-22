@@ -1,0 +1,339 @@
+/* =========================================
+   补交作业页面专属样式 (前缀 isLate_)
+   ========================================= */
+
+/* 核心包裹区：双栏布局 */
+.isLate_wrapper {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+}
+
+/* ================= 左侧：待补交学生名单 ================= */
+.isLate_sidebar {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; /* 👈 关键修改：去掉内边距 */
+    overflow: hidden; /* 👈 关键修改：圆角裁切 */
+}
+
+.isLate_sidebar_header {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* 👇 完美表头核心样式 */
+    height: 61px;
+    padding: 0 20px;
+    background-color: #FFF5E6; /* 👈 奶茶色底色 */
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.isLate_stu_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 15px 20px 20px; /* 👈 把内边距补给学生名单，右侧留5px给滚动条 */
+}
+
+.isLate_stu_item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 15px;
+    background: #FFFBF7;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+	user-select: none;
+}
+
+.isLate_stu_item:hover {
+    background:#FFF5E6;
+    transform:translateX(4px);
+}
+
+/* 选中该学生时的状态：深棕色 (还原你的老版本配色) */
+.isLate_stu_item.isLate_active {
+    background: #6D4C41;
+    color: #FFFFFF;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(109, 76, 65, 0.2);
+}
+
+/* ================= 右侧：学生补交任务明细 ================= */
+.isLate_main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; /* 👈 关键修改：去掉内边距 */
+    overflow: hidden; /* 👈 关键修改：圆角裁切 */
+}
+
+.isLate_main_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* 👈 关键修改：开启相对定位作为居中参考 */
+    
+    /* 👇 完美表头核心样式 */
+    height: 61px;
+    padding: 0 20px;
+    background-color: #FFF5E6; /* 👈 奶茶色底色 */
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.isLate_header_left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.isLate_target_name {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--text-main);
+}
+
+.isLate_target_stats {
+    /* 👇 关键修改：绝对居中 */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 10;
+    
+    /* 原有样式保留 */
+    font-size: 13px;
+    font-weight: bold;
+    color: #E65100;
+    background: #FFF0E5;
+    padding: 4px 12px;
+    border-radius: 20px;
+    user-select: none;
+}
+
+.isLate_header_right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.isLate_checkbox_label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.isLate_checkbox_label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #FF7043;
+    cursor: pointer;
+}
+
+/* ================= 任务列表条 ================= */
+.isLate_task_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 15px 20px 20px; /* 👈 把内边距补给任务列表 */
+}
+
+
+
+
+
+.isLate_badge {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #E3F2FD;
+    color: #1976D2;
+}
+
+.isLate_btn_single {
+    background: transparent;
+    color: #FF5722;
+    border: 1px solid #FF5722;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.isLate_btn_single:hover {
+    background: #FFF0E5;
+}
+
+/* ================= 任务列表区 (Grid 网格布局) ================= */
+.isLate_task_list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 一行4个等宽卡片 */
+    grid-auto-rows: max-content; 
+    gap: 20px; /* 间距拉大一点，显得不拥挤 */
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 15px 20px 20px;
+    align-content: start; 
+}
+
+/* ================= 全新卡片样式 ================= */
+.isLate_task_card {
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid #FFE0D2;
+    border-radius: 14px; /* 稍微大一点的圆角 */
+    overflow: hidden; /* 核心大招：切掉底部融合按钮的直角，保持圆润 */
+    transition: all 0.2s ease;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(255, 112, 67, 0.04);
+}
+
+/* 鼠标悬浮：向上浮动，加深投影 */
+.isLate_task_card:hover {
+    border-color: #FFB74D;
+    box-shadow: 0 8px 20px rgba(255, 112, 67, 0.12);
+}
+
+/* 选中状态：卡片整体高亮 */
+.isLate_task_card.active {
+    background: #FFFBF7;
+    border: 1.5px solid #FF9800;
+}
+
+/* 卡片悬浮时，底座按钮稍微变色，暗示可点击 */
+.isLate_task_card:hover .isLate_card_footer {
+    background: #FFE0D2;
+}
+
+/* 选中状态下，底座变成亮橙色 */
+.isLate_task_card.active .isLate_card_footer {
+    background: #FFF0E5;
+    border-top: 1px solid #FFCCBC;
+}
+.isLate_task_card.active .isLate_btn_text {
+    color: #D84315;
+}
+
+/* --- 卡片头部 --- */
+.isLate_card_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 18px 12px 18px; /* 顶部留白多一点 */
+}
+
+.isLate_card_header input[type="checkbox"] {
+    width: 18px; /* 复选框稍微放大 */
+    height: 18px;
+    accent-color: #FF7043;
+    cursor: pointer;
+    pointer-events: none; /* 防止点击时触发两次 label 事件 */
+}
+
+.isLate_subject_title {
+    font-size: 17px; /* 字体加大，加粗 */
+    font-weight: 900;
+    color: var(--text-main);
+}
+
+/* --- 卡片主体 (键值对信息) --- */
+.isLate_card_body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 18px 18px 18px; /* 左右边距与头部对齐 */
+    flex: 1; /* 撑开中间空间 */
+}
+
+.isLate_info_row {
+    display: flex;
+    align-items: flex-start; /* 防止内容换行时标签下掉 */
+    gap: 8px;
+    font-size: 13px; /* 适中的阅读字号 */
+}
+
+.isLate_info_label {
+    color: var(--text-sub);
+    white-space: nowrap; /* 标签不换行 */
+}
+
+.isLate_info_value {
+    color: #6D4C41;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* 倒计时标红显示，制造紧迫感 */
+.isLate_info_value.countdown {
+    color: #E53935; 
+}
+
+/* 内容太长最多显示两行，超出省略号 */
+.isLate_info_value.content {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--text-main);
+}
+
+/* --- 卡片底部 (融合的立即补交按钮) --- */
+.isLate_card_footer {
+    width: 100%;
+    background: #FFF5F0; /* 极浅的暖色底座 */
+    border-top: 1px dashed #FFE0D2; /* 虚线分割线，更有票据感 */
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.isLate_btn_text {
+    font-size: 14px;
+    font-weight: 800;
+    color: #E65100; /* 深橙色文字 */
+    transition: color 0.2s;
+}
+
+

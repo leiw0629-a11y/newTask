@@ -1,0 +1,177 @@
+/* =========================================
+   录入作业页面专属样式 (前缀 isBth_)
+   ========================================= */
+
+/* 核心内容区：采用左右双栏弹性布局 */
+.isBth_wrapper {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden; /* 防止整体撑破，内部各自滚动 */
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+}
+
+.isBth_sidebar {
+    width: 220px; /* 稍微加宽一点，因为增加了内边距 */
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    
+    /* 👇 核心：加白底、虚线边框、圆角，和右侧完全一致 */
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 20px; /* 确保这里的 padding 和右侧的顶部 padding 是一样的数值 */
+}
+
+.isBth_sidebar {
+    width: 220px; 
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; /* 👈 关键修改：去掉内边距 */
+    overflow: hidden; /* 👈 关键修改：圆角裁切 */
+}
+
+.isBth_main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; /* 👈 关键修改：去掉内边距 */
+    overflow: hidden; /* 👈 关键修改：圆角裁切 */
+}
+
+.isBth_sidebar_header {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* 👇 完美表头核心样式 */
+    height: 61px;
+    padding: 0 20px;
+    background-color: #FFF5E6; /* 👈 你的新欢底色 */
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.isBth_main_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* 👇 完美表头核心样式 */
+    height: 61px;
+    padding: 0 20px;
+    background-color: #FFF5E6; /* 👈 你的新欢底色 */
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.isBth_stat_group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.isBth_current_task {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.isBth_action_group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.isBth_checkbox_label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.isBth_checkbox_label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #E65100;
+}
+
+/* 极简无边框外壳，完全融入表头背景 */
+.isBth_date_wrapper {
+    display: inline-flex;
+    align-items: center;
+    background: transparent; /* 👈 核心：完全透明，透出底色 */
+    border: none; /* 去掉所有边框 */
+    padding: 6px 12px; /* 留出点击热区 */
+    border-radius: 8px; /* 隐形圆角，用于 hover 效果 */
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* 悬浮时的微弱反馈：给一个极淡的橙色遮罩，暗示这里是可点击的按钮 */
+.isBth_date_wrapper:hover {
+    background: rgba(230, 81, 0, 0.04); 
+}
+
+/* 外壳：保持同行，鼠标变小手 */
+.isBth_date_wrapper {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    white-space: nowrap; /* 👈 核心：强制不换行，防止文字掉下去 */
+}
+
+/* 输入框：扒掉所有外衣，融入底色 */
+.isBth_date_picker {
+    border: none;
+    background: transparent; /* 完全透明，底色和表头一致 */
+    font-size: 14px; /* 恢复正常大小 */
+    color: var(--text-main);
+    font-weight: 800;
+    outline: none;
+    cursor: pointer;
+    padding: 0; 
+}
+
+/* 原生日历小图标：稍微挪远一点点 */
+.isBth_date_picker::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    margin-left: 4px; 
+}
+
+/* 后缀文字 */
+.isBth_date_label {
+    font-size: 14px; /* 恢复正常大小 */
+    font-weight: 800;
+    color: var(--text-main);
+    margin-left: 4px;
+    cursor: pointer;
+}
+
+.isBth_sidebar_title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-sub); /* 柔和的浅咖色 */
+    padding: 0 5px 10px 5px; /* 底部留出 10px 的呼吸感，跟下面的按钮隔开 */
+    letter-spacing: 1px; /* 字间距稍微拉开，显高级 */
+}
+

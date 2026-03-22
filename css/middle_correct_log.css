@@ -1,0 +1,313 @@
+/* =========================================
+   订正日志页面专属样式 (前缀 correctLog_)
+   ========================================= */
+
+.correctLog_wrapper {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+}
+
+/* ================= 顶部 ================= */
+.correctLog_title_group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.correctLog_page_title {
+    font-size: 16px;
+    color: var(--text-main);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+}
+
+.correctLog_date_picker {
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid #E8D6CA;
+    border-radius: 8px;
+    background: #FFF;
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.correctLog_date_picker::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+/* ================= 左侧：作业列表 ================= */
+.correctLog_sidebar {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; 
+    overflow: hidden; 
+}
+
+.correctLog_sidebar_header {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 61px;
+    padding: 0 20px;
+    background-color: #FFF5E6; 
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.correctLog_task_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 15px 20px 20px; 
+}
+
+.correctLog_task_item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #FFFBF7;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.correctLog_task_item:hover {
+    background: #FFF5E6;
+    transform: translateX(4px);
+}
+
+.correctLog_task_item.correctLog_active {
+    background: #FFF4E5;
+    color: #E65100;
+    border-color: #FFB74D;
+    box-shadow: 0 4px 10px rgba(255, 183, 77, 0.18);
+}
+
+.correctLog_task_icon {
+    font-size: 15px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* ================= 右侧：主体区域 ================= */
+.correctLog_main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; 
+    overflow: hidden;
+}
+
+/* ================= 表头外层 ================= */
+.correctLog_main_header {
+    display: flex;
+    align-items: center;
+    height: 61px;
+    background-color: #FFF5E6;
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    /* 确保表头最小宽度和内容一致，对齐基础 */
+    min-width: 920px;
+}
+
+/* ================= 列表容器与滚动条控制 ================= */
+.correctLog_table_wrap {
+    flex: 1;
+    background: #FFFFFF;
+    border-radius: 0 0 12px 12px;
+    padding: 0;
+    /* 核心：严禁横向滚动条，只允许纵向滚动 */
+    overflow-x: hidden; 
+    overflow-y: auto;
+}
+
+.correctLog_list_body {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    /* 保持 920px 最小宽度，配合 overflow-x: hidden 不出滚动条 */
+    min-width: 920px; 
+}
+
+/* ================= 列表行 ================= */
+.correctLog_list_row {
+    display: flex;
+    align-items: stretch; /* 适应多行文本，让高度自动撑满 */
+    border-bottom: 1px solid #FFF0E5;
+    background: #FFFFFF;
+    transition: background-color 0.2s;
+}
+
+.correctLog_list_row:hover {
+    background: #FFFBF7;
+}
+
+/* ================= 单元格与对齐基础 (极其重要：确保表头与内容绝对对齐) ================= */
+/* 统一表头单元格与内容单元格的基础布局 */
+.correctLog_list_cell, 
+.correctLog_main_header > div {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* 默认水平居中 */
+    padding: 16px 10px; /* 左右保留10px内边距防挤压 */
+    box-sizing: border-box;
+    flex-shrink: 0; /* 严禁列被自动压缩变形 */
+}
+
+/* 表头文字专属样式 */
+.correctLog_main_header > div {
+    height: 61px;
+    padding: 0 10px; 
+    color: #E65100;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ================= 统一列宽分配 (按百分比分配，总计撑满) ================= */
+.correctLog_col_name    { width: 14%; color: var(--text-main); font-size: 14px; }
+.correctLog_col_content { width: 14%; color: var(--text-main); font-size: 14px; } /* 作业日期列 */
+.correctLog_col_level   { width: 10%; }
+.correctLog_col_img     { width: 14%; }
+
+/* 订正时间列：通过限制宽度 + 允许换行，逼迫日期和时间在空格处自动分两行 */
+.correctLog_col_time { 
+    width: 14%; 
+    color: var(--text-main);
+    font-size: 14px;
+    white-space: normal; /* 允许换行 */
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* 批示内容列：占满剩余空间，自动换行，绝不撑破 */
+.correctLog_col_note { 
+    flex: 1; /* 弹性占满剩余所有宽度 */
+    min-width: 200px;
+    padding: 16px 20px !important; 
+    justify-content: center !important; /* 👈 让外层容器居中 */
+    text-align: center;                 /* 👈 让内部多行文字也居中对齐 */
+    line-height: 1.6;
+    color: var(--text-main);
+    font-size: 14px;
+    white-space: normal; 
+    word-wrap: break-word; 
+    word-break: break-all; 
+}
+
+/* ================= 内部小组件样式 ================= */
+/* 评级标签 */
+.correctLog_level {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    user-select: none;
+}
+
+.correctLog_level_excellent { background: #E8F5E9; color: #2E7D32; }
+.correctLog_level_good      { background: #E3F2FD; color: #1976D2; }
+.correctLog_level_normal    { background: #FFF8E1; color: #F57F17; }
+.correctLog_level_redo      { background: #FDECEA; color: #D84315; }
+
+/* 图片列及按钮 */
+.correctLog_img_cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.correctLog_img_badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #FFF0E5;
+    color: #E65100;
+    font-size: 12px;
+    font-weight: bold;
+    user-select: none;
+}
+
+.correctLog_img_badge_empty {
+    background: #F5F5F5;
+    color: #888888;
+}
+
+.correctLog_img_btn {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid #EBCFBE;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.correctLog_img_btn:hover {
+    background: #FFF8F3;
+    border-color: #DDBBA8;
+}
+
+/* 滚动条美化 */
+.correctLog_task_list::-webkit-scrollbar,
+.correctLog_table_wrap::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.correctLog_task_list::-webkit-scrollbar-thumb,
+.correctLog_table_wrap::-webkit-scrollbar-thumb {
+    background: #EFD9CA;
+    border-radius: 10px;
+}
+
+.correctLog_task_list::-webkit-scrollbar-track,
+.correctLog_table_wrap::-webkit-scrollbar-track {
+    background: transparent;
+}

@@ -1,0 +1,440 @@
+/* =========================================
+   班级管理页面专属样式 (前缀 clsmag_)
+   ========================================= */
+
+/* 整体三列布局 */
+.clsmag_wrapper {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 300px 240px 1fr;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+}
+
+/* 三列基础卡片 */
+.clsmag_create_panel,
+.clsmag_class_panel,
+.clsmag_student_panel {
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* 面板头部 */
+.clsmag_panel_header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 18px 14px 18px;
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    min-height: 61px;
+    box-sizing: border-box;
+	background-color: #FFF5E6;
+}
+
+.clsmag_panel_title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+/* =========================
+   左列：新增班级
+   ========================= */
+.clsmag_create_panel {
+    padding: 0;
+}
+
+.clsmag_form_group {
+    padding: 16px 18px 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.clsmag_form_group_fill {
+    flex: 1;
+    min-height: 0;
+}
+
+.clsmag_label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.clsmag_input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #FFE0D2;
+    border-radius: 12px;
+    background: #FFFBF7;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.clsmag_input::placeholder {
+    color: #BCAAA4;
+    font-weight: 600;
+}
+
+.clsmag_input:focus {
+    border-color: #FFB74D;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(255, 183, 77, 0.12);
+}
+
+.clsmag_textarea {
+    width: 100%;
+    flex: 1;
+    min-height: 220px;
+    resize: none;
+    border: 1px solid #FFE0D2;
+    border-radius: 14px;
+    background: #FFFBF7;
+    padding: 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.clsmag_textarea::placeholder {
+    color: #BCAAA4;
+    font-weight: 600;
+}
+
+.clsmag_textarea:focus {
+    border-color: #FFB74D;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(255, 183, 77, 0.12);
+}
+
+.clsmag_btn_create {
+    margin: 18px;
+    margin-top: 16px;
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FF8A65 0%, #FF5722 100%);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 87, 34, 0.22);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+	user-select: none;
+}
+
+.clsmag_btn_create:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(255, 87, 34, 0.3);
+}
+
+/* =========================
+   中列：班级列表
+   ========================= */
+.clsmag_class_panel {
+    padding: 0;
+}
+
+.clsmag_class_item_active {
+    background: #FFF4E5;
+    color: #E65100;
+    border-color: #FFB74D;
+    box-shadow: 0 4px 10px rgba(255, 183, 77, 0.18);
+}
+
+.clsmag_class_count {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #E65100;
+    background: #FFF0E5;
+    border-radius: 999px;
+    padding: 4px 10px;
+}
+
+/* =========================
+   右列：学生列表
+   ========================= */
+.clsmag_student_panel {
+    padding: 0;
+}
+
+.clsmag_student_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px 18px 14px 18px;
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    min-height: 61px; /* 和 .clsmag_panel_header 统一视觉高度 */
+    box-sizing: border-box;
+	background-color: #FFF5E6;
+}
+
+.clsmag_btn_add_student {
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FF8A65 0%, #FF5722 100%);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(255, 87, 34, 0.18);
+    transition: all 0.2s ease;
+	opacity: 0.92;
+	
+	user-select: none;
+}
+
+.clsmag_class_actions {
+    display: none;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.clsmag_btn_add_student:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(255, 87, 34, 0.3);
+}
+
+.clsmag_student_current {
+    padding: 12px 18px 0 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-sub);
+    flex-shrink: 0;
+}
+
+.clsmag_student_current span {
+    color: #E65100;
+    font-weight: 800;
+}
+
+.clsmag_student_container {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 18px 18px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 12px;
+}
+
+/* 学生胶囊 */
+.clsmag_student_chip {
+    width: 110px;     /* 固定宽度 */
+    height: 40px;
+    padding: 0 8px 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #FFFBF7;
+    border: 1px solid #FFE0D2;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+	user-select: none;
+}
+
+.clsmag_student_chip:hover {
+    background: #FFF5E6;
+    border-color: #FFCCBC;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 183, 77, 0.12);
+	transform: translateY(-2px);
+	box-shadow: 0 6px 14px rgba(255, 183, 77, 0.18);
+	border-color: #FFB74D;
+}
+
+.clsmag_student_name {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    border-bottom: 1px dashed #FFB74D; /* 底部虚线 */
+    padding-bottom: 2px;
+    cursor: text; /* 鼠标放上去变成文本输入指针 */
+}
+
+/* 删除按钮 */
+.clsmag_student_delete {
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    border: none;
+    border-radius: 50%;
+    background: #FFE5E0;
+    color: #FF7043;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.clsmag_student_delete:hover {
+    background: #FFCCBC;
+    color: #D84315;
+    transform: scale(1.06);
+}
+
+/* 编辑态胶囊 */
+.clsmag_student_chip_editing {
+    background: #FFFFFF;
+    border-color: #FFB74D;
+    width: 150px;
+    box-shadow: 0 4px 10px rgba(255, 183, 77, 0.14);
+}
+
+.clsmag_student_chip_editing:hover {
+    background: #FFFFFF;
+    transform: none;
+}
+
+.clsmag_student_input {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    border: none;
+    border-bottom: 2px solid #FFB74D;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-main);
+    padding: 0 2px 2px 0;
+    border-radius: 0;
+}
+
+/* 空状态可备用 */
+.clsmag_student_empty {
+    width: 100%;
+    min-height: 120px;
+    border: 1px dashed #FFD7B8;
+    border-radius: 16px;
+    background: #FFFBF7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-sub);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* 响应式兜底 */
+@media (max-width: 1280px) {
+    .clsmag_wrapper {
+        grid-template-columns: 280px 220px 1fr;
+    }
+
+    .clsmag_student_chip {
+        max-width: 120px;
+    }
+}
+
+.clsmag_current_class {
+    color: var(--hwcal-accent-deep);
+    font-weight: 800;
+}
+
+.clsmag_student_chip_new {
+    background: #FFF8F2;
+    border-color: #FFB74D;
+}
+
+.clsmag_page_title {
+	font-size: 16px;
+    color: var(--text-main);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+}
+
+/* =========================================
+   覆盖通用班级列表样式 (仅在班级管理页面生效)
+   ========================================= */
+
+/* 给父级加上相对定位，并保持原本的居中对齐 */
+.clsmag_wrapper .common_class_item {
+    position: relative; 
+    /* 不用再写 space-between，让它保持 common.css 里的居中 */
+}
+
+/* 右侧操作按钮容器：使用绝对定位固定在右侧 */
+.clsmag_class_actions {
+    display: none;
+    position: absolute;
+    right: 14px; /* 距离右边距 14px */
+    top: 50%;
+    transform: translateY(-50%); /* 垂直居中 */
+    gap: 8px;
+    font-size: 12px;
+}
+
+/* 鼠标悬停班级时显示操作按钮 */
+.clsmag_wrapper .common_class_item:hover .clsmag_class_actions {
+    display: flex;
+}
+
+/* 操作按钮悬停动画 */
+.clsmag_class_actions span {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.clsmag_class_actions span:hover {
+    opacity: 1;
+    transform: scale(1.1); /* 删掉 translateY(-50%)，只保留放大效果 */
+}
+
+/* 班级编辑时的输入框：也让文字居中 */
+.clsmag_class_input {
+    width: 80px;
+    text-align: center; /* 输入框文字也居中 */
+    border: none;
+    border-bottom: 2px solid #FFB74D;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    padding-bottom: 2px;
+}

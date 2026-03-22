@@ -1,0 +1,392 @@
+.main-workspace {
+    flex: 1;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;  /* 允许内容溢出，不显示滚动条 */
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+}
+
+.table-container { 
+    flex: 1; 
+    overflow-y: auto;  
+    overflow-x: auto;  
+    /* 【核心修改】：去掉上边的 20px padding，保留右下左 */
+    padding: 0 25px 20px 25px; 
+    /* 【核心修改】：用 margin-top 把整个滚动盒子往下推 20px */
+    margin-top: 20px; 
+    scrollbar-width: thin; 
+    transform: translateY(-8px);
+}
+
+.homework-table {
+    width: 100%;
+    /* 【核心修改】：从 collapse 改为 separate，并清空间距 */
+    border-collapse: separate; 
+    border-spacing: 0;         
+    text-align: center;
+    table-layout: auto;
+}
+
+.homework-table th { 
+	position: sticky; 
+	top: 0; 
+	z-index: 2; 
+	background: #FFF2E8; 
+	color: #6D4C41;      /* 【修改点】：改成较深的巧克力棕色 */
+	height: 40px;       
+	padding: 0 10px;    
+	font-size: 14px;     
+	font-weight: 900;    /* 【修改点】：字重拉满，强化标题属性 */
+}
+
+/* 统一单元格底线 */
+.homework-table td { 
+    padding: 10px 10px; 
+    border-bottom: 1px dashed #FFF5E6; /* 改为和详情页一致的轻盈虚线 */
+    vertical-align: middle; 
+    font-size: 14px; 
+    font-weight: 400; 
+    color: var(--text-main); 
+}
+
+/* 表格行的悬停反馈：增加暖色互动感 */
+.table-row-hover {
+    transition: all 0.2s ease;
+}
+.table-row-hover:hover {
+    background: #FFFBF7; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transform: translateY(-1px);
+}
+
+/* =========================
+   语义化文本颜色 (替代行内style)
+   ========================= */
+.num-excellent { color: #4CAF50; font-weight: 900; font-size: 15px; } /* 薄荷绿 */
+.num-good { color: #64B5F6; font-weight: 900; font-size: 15px; }      /* 晴空蓝 */
+.num-normal { color: #BCAAA4; font-weight: bold; font-size: 14px; }    /* 奶茶灰 */
+.num-success { color: #81C784; font-weight: bold; font-size: 13px; }   /* 浅草绿 (已重写) */
+.num-empty { color: #D7CCC8; font-weight: bold; }                      /* 占位符 - */
+
+/* =========================
+   核心数据果冻胶囊 (缺交、需重写)
+   ========================= */
+.data-pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #FFFFFF;
+	
+	user-select: none;
+}
+/* 缺交 - 草莓红果冻 */
+.data-pill.alert {
+    background: linear-gradient(135deg, #FF8A80 0%, #FF5252 100%);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(255, 82, 82, 0.2);
+}
+/* 需重写 - 甜橙果冻 */
+.data-pill.warning {
+    background: linear-gradient(135deg, #FFB74D 0%, #F57C00 100%);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(245, 124, 0, 0.2);
+}
+
+/* =========================
+   迷你进度条 (色彩更柔和)
+   ========================= */
+.mini-progress-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.mini-progress-track {
+    width: 60px;
+    height: 8px; /* 稍微加厚显得更圆润 */
+    background: #FFF0EA; /* 暖底色 */
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+}
+.mini-progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fill-warning { background: linear-gradient(90deg, #FFCCBC, #FF9800); }
+.fill-success { background: linear-gradient(90deg, #A5D6A7, #4CAF50); }
+
+.mini-progress-text {
+    font-size: 12px;
+    color: #8D6E63;
+    font-weight: bold;
+    min-width: 32px;
+    text-align: right;
+}
+
+/* =========================
+   操作按钮 (同步详情页样式)
+   ========================= */
+.btn-macaron-action {
+    background: #FFFFFF;
+    color: #E65100;
+    border: 1px dashed #FFCCBC;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+	user-select: none;
+}
+.btn-macaron-action:hover {
+    background: #FFF5E6;
+    color: #D84315;
+    border-color: #FFAB91;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(255, 152, 0, 0.1);
+}
+
+/* =========================
+   通用工具栏布局
+   ========================= */
+/* 1. 调整工具栏布局：相对定位以便中间的胶囊居中 */
+.table-toolbar { 
+    display: flex; 
+    gap: 10px; 
+    /* 关键修改：缩减下内边距（第三个参数）为 0 或 5px，提升 table 位置 */
+    padding: 15px 20px 0px 25px; 
+    /* 关键修改：去掉下划线，避免视觉上的脱节感 */
+    border-bottom: none; 
+    align-items: center; 
+}
+
+/* 工具栏内联文本容器 */
+.toolbar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #6D4C41;
+}
+
+/* =========================
+   老项目风格：时间下拉菜单 (马卡龙主题优化版)
+   ========================= */
+.dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* 触发下拉的主按钮 */
+.time-dropdown-btn {
+    background: #FFF5E6;
+    color: #D84315;
+    border: 1px solid #FFAB91;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    user-select: none;
+}
+.time-dropdown-btn:hover {
+    background: #FFE0B2;
+    box-shadow: 0 2px 6px rgba(255, 152, 0, 0.15);
+}
+
+/* 下拉选项框 */
+.time-dropdown-menu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background: #FFFBF7;
+    border: 1px solid #FFCCBC;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    min-width: 120px;
+    z-index: 100;
+    overflow: hidden;
+    display: none; /* 默认隐藏，后续可以通过增加 .show 类名来显示 */
+}
+
+/* 下拉菜单内的每一项 */
+.time-menu-item {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: #D84315;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.1s;
+}
+/* 注：你老截图里悬停是蓝色，这里我改成了更符合你当前主题的橙色。如果不喜欢可以把 background 改回 #1890ff */
+.time-menu-item:hover {
+    background: #FF9800; 
+    color: #FFFFFF;
+}
+
+/* 2. 中间水平居中的胶囊样式 */
+.toolbar-center-capsule {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FFFFFF;
+    border: 1.5px solid #FFAB91;
+    padding: 4px 20px;
+    border-radius: 25px;
+    color: #E65100;
+    font-size: 14px;
+    font-weight: 900;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.1);
+    white-space: nowrap;
+    pointer-events: none; /* 防止遮挡下方点击，如果需要点击则去掉 */
+}
+
+/* 3. 下拉框控制：增加一个 show 类名 */
+.time-dropdown-menu.show, 
+.custom-date-popover.show {
+    display: block !important;
+}
+
+.custom-date-popover.show {
+    display: flex !important;
+}
+
+/* 让时间按钮看起来更像可点击的 */
+.time-dropdown-btn::after {
+    content: "▼";
+    font-size: 10px;
+    margin-left: 5px;
+    transition: transform 0.2s;
+}
+.time-dropdown-btn.active::after {
+    transform: rotate(180deg);
+}
+
+/* =========================
+   自定义时间范围浮层 (对应你最后两张图)
+   ========================= */
+.custom-date-popover {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background: #FFFFFF;
+    border: 1px solid #FFCCBC;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 10px;
+    display: flex; /* 默认设为 none 隐藏，这里用JS控制显隐 */
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+    white-space: nowrap;
+    display: none; 
+}
+
+.custom-date-input {
+    border: 1px solid #FFE0D2;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 13px;
+    color: #6D4C41;
+    outline: none;
+    font-family: inherit;
+}
+.custom-date-input:focus {
+    border-color: #FF9800;
+}
+
+.custom-date-confirm {
+    background: #FFF5E6;
+    color: #D84315;
+    border: 1px solid #FFAB91;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.custom-date-confirm:hover {
+    background: #FFCCBC;
+}
+
+
+
+/* =========================
+   学生姓名搜索框 (马卡龙风格)
+   ========================= */
+   .stu-search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.stu-search-input {
+    background: #FFFBF7;
+    border: 1px solid #FFCCBC;
+    border-radius: 20px;
+    padding: 6px 30px 6px 15px; /* 右侧留出 30px 给红叉腾位置 */
+    font-size: 13px;
+    color: #6D4C41;
+    font-weight: bold;
+    outline: none;
+    width: 140px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-family: inherit;
+}
+
+/* 获得焦点时，边框变亮，输入框微微伸长拉满互动感 */
+.stu-search-input:focus {
+    border-color: #FF9800;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.1);
+}
+
+/* 占位符颜色调柔和 */
+.stu-search-input::placeholder {
+    color: #D7CCC8;
+    font-weight: normal;
+}
+
+/* 右侧的清除红叉 */
+.stu-search-clear {
+    position: absolute;
+    right: 12px;
+    color: #FF8A80; /* 柔和的西瓜红 */
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.stu-search-clear:hover {
+    color: #FF5252; /* 悬停变亮红 */
+    transform: scale(1.2);
+}
+
+/* 🌟 纯 CSS 魔法：当输入框为空（显示 placeholder）时，隐藏红叉；一旦输入文字，红叉出现！ */
+.stu-search-input:placeholder-shown + .stu-search-clear {
+    opacity: 0;
+    pointer-events: none; /* 隐藏时不可点击 */
+    transform: scale(0.5);
+}
+
+.stu-search-input:not(:placeholder-shown) + .stu-search-clear {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+/* 未完成：奶茶灰，与橙色主色搭配 */
+.fill-pending { background: linear-gradient(90deg, #E8DED5 0%, #BCAAA4 100%); }

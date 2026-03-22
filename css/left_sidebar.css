@@ -1,0 +1,179 @@
+
+
+/* 三栏宽度 */
+.sidebar { 
+	width: 260px; 
+	display: flex; 
+	flex-direction: column; 
+	flex-shrink: 0; 
+	background-color: var(--panel-bg); /* 强行回归纯白底色 */
+	padding: 0; /* Padding 清零，由内部元素自己撑开 */
+}
+/* 新增：侧边栏菜单容器的留白 */
+.sidebar-menu {
+	padding: 15px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1;
+	overflow-y: auto;
+}
+
+/* 新增：深度定制的马卡龙风格下拉框 */
+/* ================= 高颜值自定义下拉框 ================= */
+.macaron-select-wrapper {
+    position: relative;
+    width: 100%;
+    user-select: none; /* 防止文字被意外选中变蓝 */
+}
+
+/* 触发器（外面的圆角框） */
+.macaron-select-trigger {
+    width: 100%;
+    height: 34px;
+    background: #FFFBF7;         
+    border: 1px solid #FFEEE4;   
+    border-radius: 20px;         
+    display: flex;
+    align-items: center;
+    justify-content: center; /* 绝对居中文字 */
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.macaron-select-trigger:hover {
+    border-color: #FFCCBC;
+    box-shadow: 0 4px 10px rgba(255, 112, 67, 0.05);
+}
+
+.macaron-select-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+/* 独立的小箭头，固定在右侧 */
+.macaron-select-arrow {
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    right: 12px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* 丝滑旋转动画 */
+}
+
+/* 箭头翻转状态 */
+.macaron-select-wrapper.open .macaron-select-arrow {
+    transform: rotate(180deg);
+}
+
+/* 下拉列表面板 */
+.macaron-select-options {
+    position: absolute;
+    top: 42px; /* 距离输入框一点点呼吸空间 */
+    left: 0;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #FFEEE4;
+    border-radius: 16px; /* 大圆角更显温柔 */
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.12); /* 高级悬浮阴影 */
+    padding: 8px 0;
+    margin: 0;
+    list-style: none;
+    z-index: 100;
+    
+    /* 默认隐藏并带有上浮动画准备 */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 面板展开状态 */
+.macaron-select-wrapper.open .macaron-select-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* 每一个选项 */
+.macaron-option {
+    padding: 10px 0;
+    text-align: center; /* 选项绝对居中 */
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* 鼠标悬停选项时的温柔反馈（彻底告别丑陋深蓝） */
+.macaron-option:hover {
+    background: #FFFBF7;
+    color: #FF7043;
+}
+
+/* 当前被选中的那一项 */
+.macaron-option.active {
+    color: #FF7043;
+    background: #FFF0E5;
+}
+
+.class-select:focus {
+	background: #FFFFFF;
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(255,112,67,0.1);
+}
+
+/* 新增：分组标题样式 */
+.menu-group-title {
+	font-size: 11px;
+	color: #BCAAA4; /* 浅咖色，不要太抢眼 */
+	font-weight: bold;
+	padding: 0 10px;
+	margin-bottom: 8px;
+	letter-spacing: 1px; /* 字间距拉开一点，更透气 */
+}
+
+/* 左侧工具栏卡片样式 (纯净版) */
+.task-btn {
+	display: flex; 
+	align-items: center; 
+	padding: 10px 15px; 
+	background: transparent; /* 默认透明，更清爽 */
+	border: 1px solid transparent; 
+	border-radius: 12px; 
+	cursor: pointer; 
+	margin-bottom: 4px; /* 缩小间距，靠紧一点 */
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text-main);
+	transition: all 0.2s ease; /* 增加过渡动画 */
+    user-select: none; /* 添加這行，禁止文字被選中 */
+	-webkit-user-select: none; /* Safari 支援 */
+	-moz-user-select: none; /* Firefox 支援 */
+	-ms-user-select: none; /* IE/Edge 舊版支援 */
+}
+
+/* 悬停时的 Q 弹效果 */
+.task-btn:hover {
+	background: #FFF5E6;
+	transform: translateX(6px); /* 核心！鼠标放上去向右轻轻一滑 */
+	color: var(--primary);
+}
+
+/* 选中状态 */
+.task-btn.active { 
+	background: #FFF5E6; 
+	border-color: #FFB74D; 
+	color: var(--primary);
+	font-weight: 800; /* 选中时加粗 */
+}
+
+/* 菜单图标样式 */
+.menu-icon {
+	font-size: 16px;
+	margin-right: 10px; /* 图标和文字保持一定距离 */
+	opacity: 0.9;
+}
+

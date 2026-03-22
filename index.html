@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作业冒险岛</title>
+	<link rel="icon" href="data:;base64,=">
+	<link rel="stylesheet" href="css/common.css">
+	<link rel="stylesheet" href="css/base.css">
+	<link rel="stylesheet" href="css/left_sidebar.css">
+	<link rel="stylesheet" href="css/middle_stu_list.css">
+	<link rel="stylesheet" href="css/right_panel.css">
+	<link rel="stylesheet" href="css/middle_submit_task.css">
+	<link rel="stylesheet" href="css/middle_late_task.css">
+	<link rel="stylesheet" href="css/middle_undo_task.css">
+	<link rel="stylesheet" href="css/middle_undo_log.css">
+	<link rel="stylesheet" href="css/middle_correct_task.css">
+	<link rel="stylesheet" href="css/middle_correct_log.css">
+	<link rel="stylesheet" href="css/middle_settings.css">
+	<link rel="stylesheet" href="css/middle_class_manage.css">
+	<link rel="stylesheet" href="css/middle_homework_calendar.css">
+	<link rel="stylesheet" href="css/middle_reward_config.css">
+	<link rel="stylesheet" href="css/middle_reward_log.css">
+	<link rel="stylesheet" href="css/middle_stu_info.css">
+	<link rel="stylesheet" href="css/cm-toast.css">
+	<link rel="stylesheet" href="css/middle_task_chat.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1><span>🏝️</span>作业冒险岛</h1>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <button class="btn-ghost" onclick="logicIO.importData()">📂导入</button>
+            <button class="common_btn_submit" onclick="logicIO.exportData()">💾导出</button>
+        </div>
+    </div>
+	<div id="app-components"></div>
+	
+	<script src="components/tpl_main.js"></script> 
+	<script src="components/tpl_stu_list.js"></script> 
+	<script src="components/tpl_submit_task.js"></script> 
+	<script src="components/tpl_late_task.js"></script>
+	<script src="components/tpl_undo_task.js"></script>
+	<script src="components/tpl_undo_log.js"></script>
+	<script src="components/tpl_correct_task.js"></script>
+	<script src="components/tpl_correct_log.js"></script>
+	<script src="components/tpl_settings.js"></script>
+	<script src="components/tpl_class_manage.js"></script>
+	<script src="components/tpl_homework_calendar.js"></script>
+	<script src="components/tpl_reward_config.js"></script>
+	<script src="components/tpl_reward_log.js"></script>
+	<script src="components/tpl_stu_info.js"></script>
+	<script src="components/tpl_task_chat.js"></script>
+	
+	<script>
+        const containerMain = document.getElementById('app-components');
+		if (window.AppTemplates && window.AppTemplates.main) {
+			// 直接精确指定只加载 main 模板！不要用 for 循环盲目拼接了
+			containerMain.innerHTML = window.AppTemplates.main; 
+		}
+    </script>
+	
+	<script src="js/global_data.js"></script>
+	<script src="js/logic_empty_states.js"></script>
+	<script src="js/echarts.min.js"></script>
+	<script src="js/logic_stu_list.js"></script> 
+	<script src="js/logic_submit_task.js"></script> 
+	<script src="js/logic_late_task.js"></script> 
+	<script src="js/logic_undo_task.js"></script> 
+	<script src="js/logic_undo_log.js"></script>
+	<script src="js/logic_correct_task.js"></script>
+	<script src="js/logic_correct_log.js"></script>
+	
+	<script src="js/logic_settings.js"></script>
+	<script src="js/logic_setting_base.js"></script>
+	<script src="js/logic_setting_phrase.js"></script>
+	<script src="js/logic_setting_subject.js"></script>
+	<script src="js/logic_setting_tasktag.js"></script>
+	
+	<script src="js/logic_cls_manage.js"></script>
+	<script src="js/logic_cls_manage_clsList.js"></script>
+	<script src="js/logic_cls_manage_stuList.js"></script>
+	<script src="js/logic_cls_manage_newcls.js"></script>
+
+	<script src="js/logic_homework_calendar.js"></script>
+	<script src="js/logic_homework_calendar_left.js"></script>
+	<script src="js/logic_homework_calendar_center.js"></script>
+	<script src="js/logic_homework_calendar_right.js"></script>
+	
+	<script src="js/logic_reward_config.js"></script>
+	<script src="js/logic_reward_log.js"></script>
+	<script src="js/logic_stu_info.js"></script>
+	
+	<script src="js/logic_task_chart_data.js"></script>
+	<script src="js/logic_task_chart_render.js"></script>
+	<script src="js/logic_task_chart.js"></script>
+	<script src="js/logic_right.js"></script>
+	<script src="js/logic_utils.js"></script>
+
+	<script src="js/logic_io.js"></script>
+	
+	<script>
+		// 初始化班级选择下拉框
+		window.addEventListener('DOMContentLoaded', logicUtils.initMacaronSelect);
+		// 初始化应用
+		window.onload = function() {
+			console.log("🏝️ 作业冒险岛：资源加载完毕，开始初始化...");
+			logicUtils.loadData();
+			// logicStuInfo 会自动去找 id="workspace-container" 的地方，把表格完美嵌进去
+			logicStuList.init();
+		};
+	</script>
+    
+	<div id="cm-toast" class="cm-toast" style="display:none;">
+		<div class="cm-toast-top-icon">🎉</div>
+		
+		<div class="cm-toast-main">
+			<div class="cm-toast-body">
+				<div class="cm-toast-title" id="cm-toast-title">录入成功</div>
+				<div class="cm-toast-sub" id="cm-toast-sub">共录入：45 人</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

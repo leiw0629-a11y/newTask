@@ -1,0 +1,437 @@
+/* =========================================
+   基础设置页面专属样式 (前缀 isSet_)
+   ========================================= */
+
+/* 核心包裹区：允许内部滚动，带点呼吸感 */
+.isSet_wrapper {
+    flex: 1;
+    padding: 25px 30px; /* 稍微加大一点内边距，更显高级 */
+    overflow-y: auto;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+}
+
+/* 🌟 核心网格布局：2x2 完美对称 */
+.isSet_grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 均分两列 */
+    gap: 25px; /* 卡片之间的间距 */
+	grid-auto-rows: 1fr;
+	
+	height: 100%; 
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+/* 独立的设置卡片 */
+.isSet_card {
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0 0 25px 0; /* 👈 关键修改：顶部和左右清零，只留底部 25px 的呼吸空间 */
+    overflow: hidden; /* 👈 关键修改：圆角裁切，防止表头直角溢出 */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.04);
+    transition: all 0.3s ease;
+}
+
+/* 卡片悬停微微上浮，增加质感 */
+.isSet_card:hover {
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.1);
+    border-color: #FFB74D;
+}
+
+/* 修改卡片标题栏：改成左右分布 */
+.isSet_card_title {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    /* 👇 完美表头核心样式 */
+    height: 61px;
+    padding: 0 25px;
+    background-color: #FFF5E6; /* 👈 你的专属奶茶底色 */
+    border-bottom: 1px solid #FFF0E5;
+    margin-bottom: 20px; /* 👈 保留这个外边距，和下方内容隔开 */
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+/* 标题左侧的文字和图标包裹 */
+.isSet_title_text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+	line-height: normal; 
+    margin: 0;      
+}
+
+/* ================= 通用表单元素 ================= */
+
+/* 一行表单（左右对齐） */
+.isSet_form_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 0 25px; /* 👈 补偿左右 25px */
+}
+
+/* 表单标签 */
+.isSet_label {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-sub);
+}
+
+/* 输入框统一风格 */
+.isSet_input {
+    background: #FFFBF7;
+    border: 1px solid #FFEEE4;
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-size: 14px;
+    color: var(--text-main);
+    font-weight: bold;
+    outline: none;
+    transition: all 0.2s;
+    width: 140px; /* 固定宽度，显得整齐 */
+    text-align: center;
+}
+
+.isSet_input:focus {
+    border-color: #FF7043;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(255, 112, 67, 0.1);
+}
+
+/* 评语框专用的长输入框 */
+.isSet_input_long {
+    width: 100%;
+    text-align: left;
+}
+
+/* ================= 科目设置专区 (药丸标签) ================= */
+.isSet_tag_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;   
+    align-content: flex-start; 
+    padding: 0 25px; /* 👈 补偿左右 25px */
+    user-select: none; /* 👈 新增：彻底阻止点击空白区域时浏览器自动往下吸附焦点的行为 */
+}
+
+.isSet_tag {
+    background: #FFF0E5;
+    color: #FF7043;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: default;
+	user-select: none;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+	cursor: default;
+}
+
+.isSet_tag.is-editing {
+    padding-left: 35px;  /* 👈 加大内边距，让胶囊明显伸长 */
+    padding-right: 35px;
+    background: #FFD8CC; /* 👈 抛弃浅蓝色，换成更浓郁的暖橘底色 */
+    color: #D84315 !important; /* 👈 字体颜色加深，保证清晰度 */
+    box-shadow: 0 4px 12px rgba(232, 89, 12, 0.2); /* 👈 增加悬浮阴影，立体感拉满 */
+    transform: scale(1.05); /* 👈 微微放大，视觉冲击力更强 */
+    z-index: 10;
+}
+
+/* 👇 新增：等级专用的彩色胶囊变体 */
+.isSet_tag.tag-green { background: #E8FFFA; color: #0CA678; } /* 优秀：清新的薄荷绿 */
+.isSet_tag.tag-blue { background: #E7F5FF; color: #1971C2; }  /* 良好：沉稳的知性蓝 */
+.isSet_tag.tag-orange { background: #FFF4E6; color: #E8590C; } /* 一般：警示的活力橙 */
+.isSet_tag.tag-red { background: #FFF0F6; color: #E64980; }   /* 需重写：醒目的玫红色 */
+.isSet_tag.tag-purple { background: #F3F0FF; color: #845EF7; } /* 优雅紫 */
+.isSet_tag.tag-yellow { background: #FFF9DB; color: #F59F00; } /* 明亮黄 */
+.isSet_tag.tag-cyan { background: #E3FAFC; color: #1098AD; }   /* 湖水青 */
+.isSet_tag.tag-gray { background: #F1F3F5; color: #868E96; }   /* 中性灰 */
+
+.isSet_tag_close {
+    cursor: pointer;
+    opacity: 0.7; /* 稍微调高点默认透明度，让红色更明显 */
+    color: #FF4D4F !important; /* 👈 核心代码：强制所有 X 变成警告红 */
+    transition: all 0.2s;
+    margin-left: auto; /* 👈 魔法属性：在没写宽度的普通胶囊里，它也能尽力把 X 往右推 */
+}
+
+.isSet_tag_close:hover { 
+    opacity: 1; 
+    color: #FF0000 !important; /* 悬停时变成更亮的纯红 */
+    transform: scale(1.2); /* 鼠标放上去微微放大，增加点击感 */
+}
+
+.isSet_tag_add {
+    background: #FFFFFF;
+    color: var(--text-sub);
+    border: 1px dashed #FFCCBC;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+	user-select: none;
+}
+.isSet_tag_add:hover {
+    color: #FF7043;
+    border-color: #FF7043;
+    background: #FFFBF7;
+}
+
+
+/* ================= 快捷评语专区 ================= */
+.isSet_shortcut_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.isSet_short_code {
+    background: #E3F2FD;
+    color: #1976D2;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+    user-select: none;
+    width: 100px;
+	justify-content: space-between;
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+}
+
+/* 顶部保存大按钮 */
+.isSet_btn_save {
+    background: linear-gradient(135deg, #FF8A65 0%, #FF5722 100%);
+    color: white;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
+}
+.isSet_btn_save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 87, 34, 0.4);
+}
+
+/* ================= 快捷评语：内联编辑专属样式 ================= */
+
+/* 给输入框加个相对定位的包裹层 */
+.isSet_input_wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* 覆盖一下长输入框，给右边留出 35px 的空间，防止文字被勾勾挡住 */
+.isSet_input_long {
+    width: 100%;
+    text-align: left;
+    padding-right: 35px; 
+}
+
+/* 精致的内部小绿勾按钮 (默认隐藏) */
+.isSet_inline_save {
+    position: absolute;
+    right: 8px;
+    background: #E8FFFA; /* 淡淡的薄荷绿底色 */
+    border: 1px solid #63E6BE;
+    color: #0CA678;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%; /* 圆形按钮 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    cursor: pointer;
+    
+    /* 核心动画：默认缩小且透明 */
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.5);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.isSet_inline_save:hover {
+    background: #20C997;
+    color: white;
+}
+
+/* 当包裹层带有 .is-editing 类名时，小绿勾弹出来！ */
+.isSet_input_wrapper.is-editing .isSet_inline_save {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* ================= 等级设置：新增区域与迷你色盘 ================= */
+.isSet_add_grade_area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    border-top: 1px dashed #FFEEE4;
+    display: none; 
+    padding: 15px 25px 0 25px; /* 👈 补偿左右 25px，顶部保留原有的 15px */
+}
+
+/* 颜色选择小圆点 */
+.isSet_color_picker {
+    display: flex;
+    gap: 8px;
+}
+
+.isSet_color_dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+/* 预设的 5 种马卡龙色 */
+.isSet_color_dot.c-green { background: #0CA678; }
+.isSet_color_dot.c-blue { background: #1971C2; }
+.isSet_color_dot.c-orange { background: #E8590C; }
+.isSet_color_dot.c-red { background: #E64980; }
+.isSet_color_dot.c-purple { background: #845EF7; }
+.isSet_color_dot.c-yellow { background: #F59F00; }
+.isSet_color_dot.c-cyan { background: #1098AD; }
+.isSet_color_dot.c-gray { background: #868E96; }
+
+/* 选中状态：外圈加个环，像个小靶心 */
+.isSet_color_dot.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--text-sub);
+}
+
+.isSet_btn_confirm {
+    background: #FFF0E5;
+    color: #FF7043;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.isSet_btn_confirm:hover { background: #FFCCBC; }
+
+/* ================= 卡片内部滚动条美化 ================= */
+.isSet_scrollable_list {
+    flex: 1;               
+    overflow-y: auto;      
+    margin-bottom: 10px;   
+    padding: 0 15px 0 25px; /* 👈 左边补 25px，右边留 15px 给滚动条呼吸 */
+}
+
+/* 极其精致的马卡龙滚动条样式（只针对内部列表） */
+.isSet_scrollable_list::-webkit-scrollbar {
+    width: 6px;
+}
+.isSet_scrollable_list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.isSet_scrollable_list::-webkit-scrollbar-thumb {
+    background: #FFE0D2;
+    border-radius: 10px;
+}
+.isSet_scrollable_list::-webkit-scrollbar-thumb:hover {
+    background: #FFCCBC;
+}
+
+/* ================= 标题小贴士 ================= */
+.isSet_title_hint {
+    font-size: 12px;
+    font-weight: normal;
+    color: #ADB5BD; /* 柔和的灰色，不抢主标题视觉 */
+    margin-left: 8px;
+    letter-spacing: 0.5px;
+}
+
+/* ================= 等级设置：复选框 ================= */
+.isSet_checkbox_label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    margin-right: 10px; /* 和右边的取消按钮拉开一点距离 */
+}
+
+.isSet_checkbox {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+    accent-color: #FF7043; /* 选中时变成你的主题亮橘色 */
+    margin: 0;
+}
+
+.isSet_page_title {
+	font-size: 16px;
+    color: var(--text-main);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+}
+
+.isSet_tag_edit {
+    border-bottom: 1px dashed currentColor;
+    outline: none;
+    cursor: text;
+    padding-bottom: 1px;
+    min-width: 40px; 
+    display: inline-block;
+    user-select: text;
+    text-align: center; /* 文字居中更协调 */
+    transition: opacity 0.2s;
+	cursor: text;
+}
+
+/* 编辑状态下稍微给点透明度反馈 */
+.isSet_tag_edit:focus {
+    opacity: 1;
+    border-bottom: 2px solid currentColor; 
+    min-width: 50px; 
+}
+/* ================= 专属：作业标签胶囊鼠标交互 ================= */
+/* 仅让作业标签里的胶囊鼠标变成小手 */
+#gradeTagList .isSet_tag {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s; /* 顺手加个动画过渡 */
+}
+
+/* 既然变小手了，顺手给个微微上浮的悬停反馈，体验更极客 */
+#gradeTagList .isSet_tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}

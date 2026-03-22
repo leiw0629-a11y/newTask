@@ -1,0 +1,515 @@
+/* =========================================
+   通用：班级选择项（统一组件）
+   ========================================= */
+.common_class_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 15px 20px 20px;
+}
+
+/* 班级列表专用滚动条优化 */
+.common_class_list::-webkit-scrollbar {
+    width: 6px;
+}
+.common_class_list::-webkit-scrollbar-thumb {
+    background: rgba(141, 110, 99, 0.22);
+    border-radius: 999px;
+}
+.common_class_list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* 班级项基础样式 */
+.common_class_item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 14px;
+    background: transparent; 
+    border: 1px solid transparent; 
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+    text-align: center;
+    user-select: none;
+    position: relative; 
+}
+
+/* 悬停状态：微光反馈 + 向右平移 */
+.common_class_item:hover {
+    background: #FFFDFB; 
+    transform: translateX(4px);
+}
+
+/* 选中状态：纯色块托底，去掉边框，不改字体颜色 */
+.common_class_item.active {
+    background: #FFF0E5; 
+    border-color: transparent; 
+    font-weight: 900; 
+    box-shadow: none; 
+}
+
+/* ================= 通用任务/科目列表组件 ================= */
+.common_subject_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 15px 20px 20px;
+}
+
+/* 任务列表专属滚动条优化 */
+.common_subject_list::-webkit-scrollbar {
+    width: 8px; 
+}
+.common_subject_list::-webkit-scrollbar-thumb {
+    background: #EFD9CA;
+    border-radius: 10px;
+}
+.common_subject_list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* 任务项基础样式 */
+.common_subject_item {
+    min-height: 42px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent; 
+    border: 1px solid transparent; 
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+    text-align: center;
+    user-select: none;
+}
+
+/* 悬停状态：向右平移 */
+.common_subject_item:hover {
+    background: #FFF5E6;
+    transform: translateX(4px);
+}
+
+/* 选中状态：使用统一的 .active 类名 */
+.common_subject_item.active {
+    background: #FFF0E5; 
+    border-color: transparent; 
+    font-weight: 900; 
+    box-shadow: none; 
+}
+
+/* ================= 通用学生卡片组件 ================= */
+/* 学生单个按钮 (胶囊状) */
+.common_stu_card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 5px;
+    background: #FFFFFF;
+    border: 1px solid #FFE0B2;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+}
+
+/* 悬停效果 */
+.common_stu_card:hover {
+    border-color: #FFB74D;
+    color: var(--text-main);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 183, 77, 0.15);
+}
+
+/* 选中状态：统一使用 .active */
+.common_stu_card.active {
+    background: #6D4C41;
+    color: #FFFFFF;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(109, 76, 65, 0.2);
+}
+
+/* ================= 通用学生网格布局 ================= */
+.common_stu_grid {
+    display: grid;
+    /* 自动填充列，卡片最小 110px，自适应拉伸 */
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+    overflow-y: auto;
+    padding: 20px 15px 20px 20px; 
+    align-content: start; /* 保证内容太少时也靠上对齐，不会垂直居中 */
+}
+
+/* 如果需要，也可以给网格加上之前统一的滚动条样式 */
+.common_stu_grid::-webkit-scrollbar {
+    width: 8px;
+}
+.common_stu_grid::-webkit-scrollbar-thumb {
+    background: #EFD9CA;
+    border-radius: 10px;
+}
+.common_stu_grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.common_btn_submit {
+    background: #FF764A;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.common_btn_submit:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   通用样式：三段式绝对居中布局 
+   ========================================= */
+.common_split_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* 核心：为子元素绝对居中提供参考 */
+}
+
+.common_split_center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap; /* 防止因为外层宽度变小而自动换行 */
+    z-index: 10;
+}
+
+/* =========================================
+   通用样式：统计文本与强调色
+   ========================================= */
+
+/* 统计文本基础样式 */
+.common_stat_text {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-sub); /* 灰色底字 */
+}
+
+/* 统计文本里的数字高亮 */
+.common_stat_text span {
+    color: var(--text-main); /* 黑色/深色数字 */
+}
+
+/* 通用情景颜色（带 !important 防止被其他元素覆盖） */
+.common_text_green {
+    color: #43A047 !important;
+}
+
+.common_text_red {
+    color: #E65100 !important;
+}
+
+/* =========================================
+   交互状态新增样式 (空状态、已完成、沉底)
+   ========================================= */
+
+/* =========================================
+   最终修改：已录入作业的样式 (浅灰底色 + 静止不动 + 默认箭头)
+   ========================================= */
+
+.common_subject_item {
+    position: relative; 
+}
+
+/* 1. 基础状态：浅灰背景、默认箭头 */
+.common_subject_item.isBth_item_recorded {
+    background-color: #F8F8F8 !important; 
+    color: #BDBDBD !important;
+    cursor: default !important; /* 👈 第一点：改回普通的鼠标箭头 (不是小手，也不是禁止符号) */
+    border-color: transparent !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+}
+
+/* 2. 悬停状态：强行按住，不准动！ */
+.common_subject_item.isBth_item_recorded:hover {
+    transform: none !important; /* 👈 第二点：取消原本的悬停向右平移效果，保持静止 */
+    background-color: #F8F8F8 !important; /* 保持灰色，不要变成原本悬停的亮色 */
+}
+
+/* 标签样式 */
+.common_subject_item .recorded_tag {
+    font-size: 12px;
+    margin-left: 0; 
+}
+
+/* 3. 悬浮提示框 (保持不变) */
+.common_subject_item.isBth_item_recorded:hover::after {
+    content: "今日已录入，请去【补交窗口】";
+    position: absolute;
+    top: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #9E9E9E; 
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: normal;
+    padding: 8px 12px;
+    border-radius: 4px;
+    white-space: nowrap; 
+    z-index: 100; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); 
+}
+
+/* 让 JS 生成的 (已录) 标签靠右对齐 */
+.common_subject_item .recorded_tag {
+    font-size: 12px;
+    margin-left: 0; 
+}
+
+/* 各种空白状态容器居中 */
+.common_empty_box {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.common_empty_text {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+}
+
+/* "全部录入完成" 截图同款横条UI */
+.isBth_all_done_wrapper {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.isBth_all_done_btn {
+    background-color: #9E9E9E; /* 截图同款高级灰 */
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 24px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   通用组件：融合式侧边栏下拉选择器 (fusion_)
+   ========================================= */
+
+/* 1. 容器：必须是 relative 保证下拉框定位正确 */
+.fusion_sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. 触发头：可点击区域 */
+.fusion_header_trigger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 61px;
+    background-color: #FFF5E6; /* 统一奶茶底色 */
+    border-bottom: 1px solid #FFF0E5;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.fusion_header_trigger:hover {
+    background-color: #FFEDDF;
+}
+
+/* 3. 标题与箭头 */
+.fusion_title_group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.fusion_arrow {
+    font-size: 10px;
+    font-style: normal;
+    opacity: 0.6;
+    transition: transform 0.3s;
+}
+
+/* 展开时箭头旋转 */
+.fusion_header_trigger.open .fusion_arrow {
+    transform: rotate(180deg);
+}
+
+/* 4. 副标题 (如: "作业列表") */
+.fusion_subtitle {
+    font-size: 11px;
+    color: #A1887F;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* 5. 下拉菜单本体 */
+.fusion_menu {
+    position: absolute;
+    top: 61px; /* 对应 header 的高度 */
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    z-index: 100;
+    display: none; /* 默认隐藏 */
+    flex-direction: column;
+    padding: 10px;
+    gap: 4px;
+    border-bottom: 1px dashed #EFD9CA;
+    box-shadow: 0 12px 20px rgba(230, 81, 0, 0.08);
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* 展开状态 */
+.fusion_menu.show {
+    display: flex;
+}
+
+/* 6. 菜单选项 */
+.fusion_item {
+    display: flex;           /* 开启弹性布局 */
+    justify-content: center;  /* 水平居中 */
+    align-items: center;      /* 垂直居中 */
+
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #5D4037;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.fusion_item:hover {
+    background-color: #FFF8F3;
+}
+
+.fusion_item.active {
+    background-color: #FFEDE0;
+}
+
+/* ================= 订正列表：学生状态胶囊 ================= */
+.correct_status_capsule {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    background: #F1F3F5; 
+    color: #868E96; 
+}
+
+.correct_status_capsule.tag-green { background: #E8FFFA; color: #0CA678; }
+.correct_status_capsule.tag-blue { background: #E7F5FF; color: #1971C2; }
+.correct_status_capsule.tag-orange { background: #FFF4E6; color: #E8590C; }
+.correct_status_capsule.tag-red { background: #FFF0F6; color: #E64980; }
+.correct_status_capsule.tag-purple { background: #F3F0FF; color: #845EF7; }
+.correct_status_capsule.tag-yellow { background: #FFF9DB; color: #F59F00; }
+.correct_status_capsule.tag-cyan { background: #E3FAFC; color: #1098AD; }
+.correct_status_capsule.tag-gray { background: #F1F3F5; color: #868E96; }
+
+/* =========================
+   通用马卡龙开关 (Toggle Switch)
+   ========================= */
+.macaron-toggle {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+    user-select: none;
+}
+
+/* 隐藏原生 Checkbox */
+.macaron-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* 开关轨道 */
+.macaron-toggle .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #EFEBE9; /* 未选中时的灰色轨道 */
+    transition: .3s ease-in-out;
+    border-radius: 24px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* 轻微内阴影 */
+}
+
+/* 开关上的圆点 */
+.macaron-toggle .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s cubic-bezier(0.34, 1.56, 0.64, 1); /* 增加一点Q弹的动画效果 */
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* 选中时的轨道颜色 (主题橙) */
+.macaron-toggle input:checked + .slider {
+    background-color: #FF9800; /* 你可以根据需要替换成 #F57C00 等同色系 */
+}
+
+/* 选中时圆点移动 */
+.macaron-toggle input:checked + .slider:before {
+    transform: translateX(18px);
+}

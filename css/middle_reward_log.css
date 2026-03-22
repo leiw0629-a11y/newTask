@@ -1,0 +1,240 @@
+/* =========================================
+   奖励记录页面专属样式 (前缀 rewardlog_)
+   ========================================= */
+
+/* 外层布局 */
+.rewardlog_wrapper{
+    flex:1;
+    display:flex;
+    gap:20px;
+    padding:20px;
+    overflow:hidden;
+    background-color:var(--panel-bg);
+    border-radius: 16px;
+}
+
+/* ================= 左侧班级 ================= */
+.rewardlog_sidebar{
+    width:220px;
+    display:flex;
+    flex-direction:column;
+    flex-shrink:0;
+    background:#FFFFFF;
+    border:1px dashed var(--border-dash);
+    border-radius:16px;
+    padding:0; /* 👈 去掉内边距 */
+    overflow:hidden;
+}
+
+.rewardlog_sidebar_header{
+    font-size:16px;
+    font-weight:bold;
+    color:var(--text-main);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    
+    /* 👇 完美表头核心样式 */
+    height:61px;
+    padding:0 20px;
+    background-color:#FFF5E6; /* 👈 奶茶色底色 */
+    border-bottom:1px solid #FFF0E5;
+    flex-shrink:0;
+    box-sizing:border-box;
+}
+
+/* ================= 右侧主内容 ================= */
+.rewardlog_main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    background:#FFFFFF;
+    border:1px dashed var(--border-dash);
+    border-radius:16px;
+    padding:20px;
+    overflow:hidden;
+}
+
+/* ================= 下方双栏 ================= */
+.rewardlog_content{
+    flex:1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    overflow:hidden;
+}
+
+/* 单个面板 */
+.rewardlog_panel{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    background:#FFFCF9;
+    border:1px solid #F6E6DA;
+    border-radius:14px;
+    padding:14px;
+    overflow:hidden;
+}
+
+.rewardlog_panel_header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding-bottom:12px;
+    margin-bottom:12px;
+    border-bottom:1px solid #F8EDE4;
+    flex-shrink:0;
+}
+
+.rewardlog_panel_title{
+    font-size:15px;
+    font-weight:bold;
+    color:var(--text-main);
+}
+
+.rewardlog_panel_count{
+    font-size:12px;
+    font-weight:bold;
+    color:var(--text-sub);
+    background:#FFF3E8;
+    border-radius:999px;
+    padding:4px 10px;
+    flex-shrink:0;
+	user-select: none;
+}
+
+/* 表头与行 */
+.rewardlog_table{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr 1fr;
+    gap:12px;
+    align-items:center;
+}
+
+.rewardlog_table_head{
+    min-height:38px;
+    padding:0 12px;
+    border-radius:10px;
+    background:#FFF4E8;
+    font-size:13px;
+    font-weight:bold;
+    color:#8D6E63;
+    flex-shrink:0;
+}
+
+.rewardlog_table_body{
+    flex:1;
+    overflow-y:auto;
+    padding-top:10px;
+    padding-right:4px;
+}
+
+.rewardlog_row{
+    min-height:44px;
+    padding:0 12px;
+    border-radius:10px;
+    background:#FFFFFF;
+    border:1px solid #F4E3D8;
+    margin-bottom:10px;
+    font-size:14px;
+    color:var(--text-main);
+    transition:all 0.2s ease;
+}
+
+.rewardlog_row:hover{
+    background:#FFF9F2;
+    border-color:#F0C9A9;
+}
+
+.rewardlog_name{
+    font-weight:bold;
+    color:var(--text-main);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.rewardlog_times{
+    font-size:13px;
+    font-weight:bold;
+    color:#8D6E63;
+}
+
+.rewardlog_tag{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:26px;
+    padding:0 10px;
+    border-radius:999px;
+    background:#EAF9F7;
+    color:#2F8F89;
+    font-size:12px;
+    font-weight:bold;
+    white-space:nowrap;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+	user-select: none;
+}
+
+/* 空状态 */
+.rewardlog_empty{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-weight:bold;
+    color:var(--text-sub);
+    background:#FFFDFB;
+    border:1px dashed #EDD9CB;
+    border-radius:12px;
+    margin-top:10px;
+}
+
+/* 小滚动条优化 */
+.rewardlog_table_body::-webkit-scrollbar{
+    width:6px;
+}
+
+.rewardlog_table_body::-webkit-scrollbar-thumb{
+    background:rgba(141,110,99,0.22);
+    border-radius:999px;
+}
+
+.rewardlog_table_body::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.rewardlog_title {
+	font-size: 16px;
+    color: var(--text-main);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+}
+
+.rewardlog_class_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 15px 20px 20px;
+}
+
+/* 班级列表专用滚动条优化 */
+.rewardlog_class_list::-webkit-scrollbar {
+    width: 6px;
+}
+.rewardlog_class_list::-webkit-scrollbar-thumb {
+    background: rgba(141, 110, 99, 0.22);
+    border-radius: 999px;
+}
+.rewardlog_class_list::-webkit-scrollbar-track {
+    background: transparent;
+}

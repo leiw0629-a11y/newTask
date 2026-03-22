@@ -1,0 +1,124 @@
+/* =========================================
+   撤销作业页面专属样式 (前缀 undo_)
+   ========================================= */
+
+/* 核心包裹区：双栏布局 */
+.undo_wrapper {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+}
+
+/* ================= 顶部日期 ================= */
+.undo_date_picker {
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid #E8D6CA;
+    border-radius: 8px;
+    background: #FFF;
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.undo_date_picker::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+/* ================= 左侧：当日已收 ================= */
+.undo_sidebar {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; 
+    overflow: hidden; 
+}
+
+.undo_title_group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.undo_sidebar_header {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    height: 61px;
+    padding: 0 20px;
+    background-color: #FFF5E6; 
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+/* ================= 右侧：学生名单 ================= */
+.undo_main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-dash);
+    border-radius: 16px;
+    padding: 0; 
+    overflow: hidden;
+}
+
+.undo_main_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    height: 61px;
+    padding: 0 20px;
+    background-color: #FFF5E6; 
+    border-bottom: 1px solid #FFF0E5;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+/* ⚠️ 这里删除了原本的 .undo_stat_group，因为结构改变了 */
+
+.undo_current_task {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--text-main);
+}
+
+.undo_action_group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.undo_checkbox_label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.undo_checkbox_label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #8D6E63;
+    cursor: pointer;
+}

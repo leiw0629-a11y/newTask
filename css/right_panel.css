@@ -1,0 +1,378 @@
+.right-panel { 
+	width: 280px; 
+	display: flex; 
+	flex-direction: column; 
+	flex-shrink: 0; 
+	background-color: #FFFBF9 !important; 
+	
+	/* 👇 核心大招：强行干掉 panel-base 带来的四周留白 */
+	padding: 0 !important; 
+	
+	/* 👇 保证底部贴边时，白色底座的直角能被切成卡片的圆角 */
+	overflow: hidden; 
+}
+
+/* 新增：包裹下方警报卡片的内容区，把之前的留白和间距补回来 */
+.right-content {
+	padding: 15px;
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	flex: 1;
+	overflow-y: auto;
+}
+
+/* 1. 上半部分：固定不动的统计区 */
+.right-fixed-section {
+    padding: 15px 15px 0 15px; /* 下方不留白，交给分割线处理 */
+    flex-shrink: 0; /* 绝对不允许被挤压 */
+}
+
+/* 2. 华丽的虚线分割线 */
+.right-divider {
+    border-bottom: 1px dashed #FFCCBC;
+    margin: 15px 0 10px 0; /* 上下留出呼吸感 */
+}
+
+/* 3. 下半部分：带滚动条的名单区 */
+.right-scroll-section {
+    padding: 0 15px 15px 15px;
+    flex: 1; /* 撑满中间剩余的所有空间 */
+    display: flex;
+    flex-direction: column;
+    min-height: 0; /* 核心大招：允许它在内部滚动，绝不撑破外层容器 */
+    overflow-y: auto;
+}
+
+/* 4. 覆盖原来的名单列表样式，释放高度 */
+.board-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1; 
+    overflow-y: auto; /* 只要超过剩余空间，立马出滚动条 */
+    max-height: none !important; /* 解除你原来写死的 250px 封印 */
+    padding-right: 5px; 
+}
+
+/* 右侧看板样式 */
+.alert-card { background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%); border-radius: 12px; color: white; text-align: center; padding: 20px 15px; user-select: none;}
+.alert-num { font-size: 42px; font-weight: 800; line-height: 1; margin-bottom: 5px; }
+/* 右侧班级缺交名单样式 */
+.class-missing-board {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.board-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px; /* 给滚动条留点位置 */
+}
+
+.board-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFBF7;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #FFE0B2; /* ✨ 修改：把 transparent 换成可见的边框色 */
+    transition: all 0.2s;
+}
+
+.board-item:hover {
+    background: #FFF5E6;
+	cursor: pointer;
+}
+
+/* 严重缺交者的特殊样式 */
+.board-item.critical {
+    background: #FFF5E6;
+    border: 1px solid #FFCDD2;
+}
+
+/* 订正统计网格布局 */
+.correction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 两列等宽排布 */
+    gap: 10px;
+    margin-bottom: 5px; /* 与下方的名单列表保持呼吸感 */
+}
+
+/* 单个统计数据卡片 */
+.correction-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFBF7;
+    border: 1px solid #FFE0B2;
+    padding: 10px 12px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    cursor: default;
+	user-select: none;
+}
+
+.box-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-sub);
+}
+
+.box-value {
+    font-size: 18px;
+    font-weight: 900;
+}
+
+/* 颜色区分状态：橙色代表需要关注，青色代表搞定 */
+.box-value.pending {
+    color: #FF7043; 
+}
+
+.box-value.done {
+    color: #4ECDC4; 
+}
+
+.stu-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.stu-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+/* 缺交次数徽章 */
+.missing-badge {
+    background: #FF5252;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 12px;
+    min-width: 40px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(255, 82, 82, 0.3);
+	user-select: none;
+}
+
+.board-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    margin-top: 5px;
+}
+
+.title-accent {
+    width: 4px;
+    height: 14px;
+    background: var(--primary-gradient); /* 用品牌渐变色，呼应顶部的作业冒险岛 */
+    border-radius: 4px;
+}
+
+.action-footer {
+    width: 100%; /* 强制占满 100% 宽度 */
+    background: #FFFFFF; 
+    border-top: 1px solid #FFE0D2; 
+    padding: 15px 20px; /* 这里的 padding 是为了往里挤压虚线框和按钮，不影响外边框 */
+    margin: 0; /* 清除可能存在的外边距 */
+    flex-shrink: 0; 
+    box-sizing: border-box; 
+    z-index: 5; 
+}
+
+.copy-preview-box {
+    background: #FFFBF7; 
+    border: 1px dashed #FFB74D; 
+    border-radius: 8px;
+    padding: 12px;
+    margin: 0 0 12px 0; /* 确保左右没有多余的 margin 挤压宽度 */
+}
+
+.preview-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #E65100; /* 深橙色 */
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.preview-text {
+    font-size: 12px;
+    color: #E65100;
+    line-height: 1.5;
+}
+
+/* 全宽实心大按钮 */
+.btn-action-large {
+    width: 100%;
+    background: #E65100; /* 醒目的深橙色 */
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(230, 81, 0, 0.25); /* 柔和的橙色阴影 */
+    transition: all 0.2s ease;
+	user-select: none;
+}
+
+/* 悬停时的 Q 弹效果 */
+.btn-action-large:hover {
+    background: #EF6C00;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(230, 81, 0, 0.35);
+}
+
+/* 缺交次数徽章 */
+.missing-badge {
+    background: #FF5252;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 12px;
+    min-width: 40px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(255, 82, 82, 0.3);
+}
+
+/* 稍微轻微一点的缺交颜色 */
+.missing-badge.light {
+    background: #FFB74D;
+    box-shadow: 0 2px 5px rgba(255, 183, 77, 0.3);
+}
+
+/* 详情容器初始状态：高度为0，隐藏 */
+.board-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+    background: #FFF5F2; 
+    margin: 0; 
+    border-radius: 0 0 10px 10px;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+/* 激活状态：当父级有 .is-expanded 类时展开 */
+.board-group.is-expanded .board-details {
+    max-height: 200px;
+    padding: 10px;
+    border: 1px solid #FFCDD2; 
+    border-top: none; 
+    background: #FFFBF7; 
+	margin-top: -1px;
+}
+.board-group {
+    margin-bottom: 10px; /* 设置两条记录之间的垂直间距 */
+    transition: all 0.3s ease; /* 保持缩放或阴影变化的平滑 */
+}
+
+/* 最后一个元素可以不需要间距，防止撑破底部容器 */
+.board-group:last-child {
+    margin-bottom: 0;
+}
+
+/* 调整展开时的上层样式，让圆角衔接更好看 */
+.board-group.is-expanded .board-item {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background: #FFF0F0;
+    border-color: #FFCDD2; /* ✨ 补充：展开时统一变成粉色边框 */
+}
+
+/* 详情行样式 */
+.detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.detail-row:last-child { margin-bottom: 0; }
+
+/* 科目标签 */
+.subject-tag {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+	background: #F78A12; 
+	color: #FFFFFF;
+}
+
+.task-content {
+    color: #6D4C41;
+    line-height: 1.4;
+}
+
+/* =========================================
+   右侧面板：融合式原生日期选择器 (无边框极简版)
+   ========================================= */
+   .macaron-date-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: transparent; /* ✨ 核心：背景完全透明，和后方融为一体 */
+    padding: 4px 4px; /* 因为没有边框了，内边距可以稍微收紧一点 */
+    border: none; /* ✨ 核心：干掉外框 */
+    transition: all 0.2s ease;
+    overflow: hidden; 
+}
+
+/* 悬停时的反馈也改成更轻量的高级感 */
+.macaron-date-wrapper:hover {
+    background: transparent; 
+    opacity: 0.7; /* 用透明度的变化来代替生硬的背景色块 */
+    transform: translateY(-1px); /* 极其轻微的上浮感 */
+}
+
+.macaron-date-text {
+    font-size: 14px; /* 既然没有了边框束缚，字号可以稍微放大一丢丢和标题呼应 */
+    font-weight: 800;
+    color: #E65100;
+    margin: 0 6px;
+    pointer-events: none; 
+}
+
+/* 原生输入框，大隐隐于市 */
+.macaron-date-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; 
+    cursor: pointer;
+}
+
+.macaron-date-input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}

@@ -1,0 +1,341 @@
+/* =========================================
+   学生个人详情页 (stu_info) - 暖火土马卡龙版
+   ========================================= */
+
+.stuinfo_wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 16px;
+    overflow: hidden;
+    background-color: var(--panel-bg); /* 统一百搭白底 */
+    border-radius: 16px;
+}
+
+
+/* =========================
+   顶部标题区
+   ========================= */
+.stuinfo_top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 改造返回按钮：变成可爱的悬浮小胶囊 */
+.stuinfo_back {
+    border: none;
+    background: #FFF5E6;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #E65100;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(255, 152, 0, 0.1);
+}
+
+.stuinfo_back:hover {
+    background: #FFCCBC;
+    color: #D84315;
+    transform: translateX(-3px); /* 悬停时微微向左提示返回 */
+}
+
+.stuinfo_title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--text-main);
+}
+
+/* =========================
+   统计区 (语义化马卡龙果冻徽章 - 无灰版)
+   ========================= */
+.stuinfo_stats {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 2px dashed #FFE0D2;
+}
+
+/* 1. 基础外壳样式（通用） */
+.stuinfo_stat_item {
+    border-radius: 100px;
+    padding: 5px 6px 5px 14px; 
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+	
+	user-select: none; 
+    -webkit-user-select: none; /* 兼容 Safari 等 Webkit 内核浏览器，让体验更完美 */
+}
+
+/* 2. 基础文字标签（通用） */
+.stuinfo_stat_label {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* 3. 基础数字徽章（通用，保留果冻质感） */
+.stuinfo_stat_value {
+    font-size: 14px; 
+    font-weight: 900;
+    color: #FFFFFF; /* 统一白字 */
+    padding: 4px 12px;
+    border-radius: 100px; 
+    min-width: 34px; 
+    text-align: center;
+    /* 内发光+轻微外阴影，通用的立体感 */
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.4), 
+        0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   三种语义化状态配色
+   ========================= */
+
+/* A. 警示项 (Alert) - 草莓红，用于缺交、重做 */
+.stat_alert {
+    background: #FFF0F0;
+    border: 1px solid rgba(255, 82, 82, 0.15);
+}
+.stat_alert .stuinfo_stat_label { color: #C62828; }
+.stat_alert .stuinfo_stat_value {
+    background: linear-gradient(135deg, #FF8A80 0%, #FF5252 100%);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(255, 82, 82, 0.2);
+}
+
+/* B. 正向项 (Good) - 薄荷绿，用于奖励、优秀 */
+.stat_good {
+    background: #F0FBF5;
+    border: 1px solid rgba(76, 175, 80, 0.15);
+}
+.stat_good .stuinfo_stat_label { color: #2E7D32; }
+.stat_good .stuinfo_stat_value {
+    background: linear-gradient(135deg, #81C784 0%, #388E3C 100%);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(56, 142, 60, 0.2);
+}
+
+/* C. 常规项 (Normal) - 纯白底色 (极致干净、无攻击性) */
+.stat_normal {
+    background: #FFFFFF; 
+    border: 1px solid #F5F5F5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+.stat_normal .stuinfo_stat_label { 
+    color: #8D6E63; /* 奶咖色文字 */
+}
+.stat_normal .stuinfo_stat_value {
+    color: #FFFFFF;
+    /* 奶茶色渐变：比灰色暖，比黄色暗，极其温和 */
+    background: linear-gradient(135deg, #D7CCC8 0%, #BCAAA4 100%);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(188, 170, 164, 0.2);
+}
+
+
+/* =========================
+   三列表布局
+   ========================= */
+.stuinfo_lists {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    overflow: hidden;
+}
+
+/* 独立面板卡片 */
+.stuinfo_panel {
+    background: #FFFFFF;
+    border: 1px solid #FFE0D2; /* 去掉虚线，改用实线加阴影，更显质感 */
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    min-width: 260px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(255, 107, 107, 0.04);
+}
+
+.stuinfo_today { min-width: 260px; }
+.stuinfo_history { min-width: 320px; }
+.stuinfo_fix { flex: 1; }
+
+
+
+/* =========================
+   面板标题区 (马卡龙多色版)
+   ========================= */
+
+/* 基础通用样式：文字绝对居中 */
+.stuinfo_panel_title {
+    font-size: 15px;
+    font-weight: 900;
+    padding: 14px 16px;
+    text-align: center; /* 【修改点1】文字居中 */
+	user-select: none;
+}
+
+/* 【修改点2】分别为三个面板定制马卡龙配色 */
+
+/* ① 今日缺交：蜜桃乌龙 (浅橘粉) */
+.stuinfo_today .stuinfo_panel_title {
+    background-color: #FFEAEA;
+    color: #D84315; /* 深暖橘红，保证文字清晰度 */
+    border-bottom: 1px solid #FFDCD6;
+}
+
+/* ② 历史缺交：半熟芝士 (奶酪黄) */
+.stuinfo_history .stuinfo_panel_title {
+    background-color: #FFF8E1;
+    color: #F57F17; /* 深暖橘黄 */
+    border-bottom: 1px solid #FFECB3;
+}
+
+/* ③ 订正记录：香芋啵啵 (浅紫罗兰) */
+.stuinfo_fix .stuinfo_panel_title {
+    background-color: #F4EEFF;
+    color: #673AB7; /* 优雅的深紫罗兰色 */
+    border-bottom: 1px solid #EDE7F6;
+}
+
+
+/* 表头：燕麦奶茶色打底，增强层次感 */
+.stuinfo_table_header {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #8D6E63; /* 保持深棕咖色文字 */
+    background-color: #FFF2E8; /* 【修改点】换成了带点暖橘的燕麦色，比原来略深 */
+    border-bottom: 1px solid #FFE0D2; /* 边框稍微加深一点点，压住阵脚 */
+	user-select: none;
+}
+
+/* 保持文字绝对居中 */
+.stuinfo_table_header div {
+    text-align: center;
+}
+/* 表格body */
+.stuinfo_table_body {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 10px;
+}
+
+
+/* 行：增加悬停 Q 弹反馈 */
+.stuinfo_row {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    border-bottom: 1px dashed #FFF5E6; /* 内部虚线更轻盈 */
+    align-items: center;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent; /* 为悬停动效预留位置 */
+}
+
+.stuinfo_row:hover {
+    background: #FFFBF7;
+    border-left: 3px solid #FF8A65; /* 悬停时左侧出现暖橘色提示条 */
+    padding-left: 19px; /* 配合向右微动 */
+}
+
+
+/* grid布局保留 */
+.grid_today { display: grid; grid-template-columns: 70px 1fr 70px; }
+.grid_history { display: grid; grid-template-columns: 60px 60px 1fr 70px; }
+.grid_fix {
+    display: grid;
+    grid-template-columns: 60px 50px 1fr 60px 70px 2fr 90px; 
+}
+/* 订正记录的“类型”胶囊化 */
+.stuinfo_row.grid_fix div:nth-child(5) {
+    background-color: #F4EEFF; /* 香芋紫打底 */
+    color: #673AB7;            /* 深紫罗兰色文字 */
+    border-radius: 12px;       /* 胶囊圆角 */
+    margin: 0 2px;             /* 左右稍微往里收一点，别让色块贴满格子 */
+    padding: 2px 0;            /* 上下留出呼吸感 */
+    font-size: 12px;
+    font-weight: bold;
+    height: 24px;              /* 锁死高度，显得更精致 */
+    line-height: 20px;         /* 配合固定高度让文字垂直居中 */
+}
+
+/* 防止横向滚动 */
+.stuinfo_row div {
+    text-align: center; /* 文字居中 */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px; /* 【细节】去掉了原来只在右边加的 padding-right: 8px，换成左右对称的 4px，保证真正的视觉居中 */
+    min-width: 0;
+}
+
+
+
+/* =========================
+   操作按钮 (彻底告别干瘪虚线框)
+   ========================= */
+.stuinfo_btn_action {
+    background: #FFFFFF;
+    color: var(--text-sub);
+    border: 1px dashed #FFCCBC;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+	user-select: none;
+
+}
+
+.stuinfo_btn_action:hover {
+    color: #FF7043;
+    border-color: #FF7043;
+    background: #FFFBF7;
+}
+
+/* =========================
+   时间选择器 - 详情页专属覆盖样式 (右侧对齐)
+   ========================= */
+
+/* 1. 利用 auto margin 将下拉组件推到父容器最右侧，从而和下方表格右侧完美对齐 */
+.stuinfo_stats .dropdown-wrapper {
+    margin-left: auto;
+    /* 垂直居中对齐，避免和旁边的徽章不在同一水平线上 */
+    display: flex; 
+    align-items: center;
+}
+
+/* 2. 由于按钮已经贴着屏幕右侧，必须将下拉菜单改为从右向左展开，防止超出屏幕 */
+.stuinfo_stats .time-dropdown-menu,
+.stuinfo_stats .custom-date-popover {
+    left: auto;
+    right: 0;
+}
+
+/* D. 总数项 (Total) - 晴空蓝，代表客观的全局数据 */
+.stat_total {
+    background: #F0F7FF;
+    border: 1px solid rgba(33, 150, 243, 0.15);
+}
+.stat_total .stuinfo_stat_label { color: #1976D2; }
+.stat_total .stuinfo_stat_value {
+    background: linear-gradient(135deg, #64B5F6 0%, #1E88E5 100%);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(30, 136, 229, 0.2);
+}
+
+/* E. 警告项 (Warning) - 甜橙黄，用于补交等需要轻微提醒的状态 */
+.stat_warning {
+    background: #FFF8E1;
+    border: 1px solid rgba(255, 152, 0, 0.15);
+}
+.stat_warning .stuinfo_stat_label { color: #F57C00; }
+.stat_warning .stuinfo_stat_value {
+    background: linear-gradient(135deg, #FFB74D 0%, #F57C00 100%);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(245, 124, 0, 0.2);
+}

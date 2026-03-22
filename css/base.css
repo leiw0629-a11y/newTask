@@ -1,0 +1,168 @@
+:root {
+	--primary: #FF6B6B;
+	--primary-gradient: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+	--panel-bg: #FFFFFF; 
+	--radius: 16px;
+	--shadow-card: 0 8px 20px rgba(255, 107, 107, 0.15); /* 老版阴影更通透 */
+	
+	--bg-page: #FFF5F0;
+	--text-main: #5D4037;
+	--text-sub: #A1887F;
+	--border-dash: #FFCCBC;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+
+/* 页面背景（保留你截图里的暖色波点） */
+body { 
+	/* 1. 恢复之前的极浅米色背景 */
+	background-color: #FFF9F0; 
+	
+	/* 2. 核心修正：波点改回 1px 大小，颜色用老代码的 #FFE0B2 */
+	background-image: radial-gradient(#FFE0B2 1px, transparent 1px);
+	background-size: 20px 20px;
+	
+	color: var(--text-main); 
+	height: 100vh; 
+	display: flex; 
+	flex-direction: column; 
+	
+	/* 3. 恢复上下左右统一的 20px 边距 (原来你写的是 15px 20px，导致顶部偏挤) */
+	padding: 20px; 
+	overflow: hidden; 
+}
+
+/* =========================================
+   马卡龙风格定制滚动条 (Webkit)
+   ========================================= */
+
+/* 1. 滚动条整体宽度（调细一点更精致） */
+::-webkit-scrollbar {
+    width: 6px;  /* 纵向滚动条宽度 */
+    height: 6px; /* 横向滚动条高度 */
+}
+
+/* 2. 滚动条轨道（背景，保持透明度，不抢眼） */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* 3. 滚动条滑块（滑块主体） */
+::-webkit-scrollbar-thumb {
+    background-color: #FFCCBC; /* 使用你定义的 --border-dash 颜色 */
+    border-radius: 10px;       /* 必须圆润 */
+    border: 1px solid transparent; /* 留出一点边距感 */
+}
+
+/* 4. 滑块悬停颜色（当你鼠标放上去时，颜色变深一点点作为反馈） */
+::-webkit-scrollbar-thumb:hover {
+    background-color: #FFAB91; /* 稍微深一点的橘肉色 */
+}
+
+/* 针对 Firefox 的简易美化 */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #FFCCBC transparent;
+}
+#app-components {
+    flex: 1;            /* 占据 header 之外的所有剩余高度 */
+    display: flex;      /* 让内部的 .layout-container 能够生效 */
+    flex-direction: column; 
+    min-height: 0;      /* 允许内部滚动，防止撑破 */
+    overflow: hidden;   /* 锁定边界 */
+}
+
+.layout-container { 
+	display: flex; 
+	gap: 20px;     
+	flex: 1;       
+	min-height: 0; 
+	overflow: hidden;
+}
+
+/* 基础面板样式（用于左右侧和中间容器） */
+.panel-base {
+	background: var(--panel-bg);
+	border-radius: var(--radius);
+	padding: 15px;
+	overflow-y: auto;
+	box-shadow: var(--shadow-card);
+}
+
+/* 中间区域的顶部条 (完全使用你的老代码) */
+.main-top-bar {
+	height: 58px;            /* 1. 核心大招：强制锁死绝对高度，两边绝对平齐 */
+	padding: 0 25px;         /* 2. 取消上下 padding，防止内部元素高度不一样撑破容器 */
+	display: flex; 
+	align-items: center;     /* 3. 靠 flex 自动把左边的下拉框和右边的文字居中对齐 */
+	justify-content: space-between;
+	background: linear-gradient(to bottom, #fff, #FFFDF9); 
+	border-bottom: 1px solid #FFF3E0;
+	flex-shrink: 0;
+	box-sizing: border-box;  /* 确保边框和内边距计算在 height 里面 */
+	border-radius: 16px 16px 0 0;
+}
+
+.header {
+	display: flex; 
+	justify-content: space-between; 
+	align-items: center;
+	background: var(--panel-bg); 
+	padding: 12px 25px; 
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-card); 
+	margin-bottom: 20px; 
+	flex-shrink: 0;
+	border-left: 6px solid var(--primary);
+}
+
+.header h1 {
+	margin: 0; 
+	font-size: 22px; 
+	font-weight: 800;
+	background: var(--primary-gradient);
+	background-clip: text;
+	-webkit-background-clip: text; 
+	-webkit-text-fill-color: transparent;
+	display: flex; 
+	align-items: center; 
+	gap: 10px;
+}
+
+/* 补回老版本的按钮高度和对齐方式 */
+.btn-ghost { 
+	background: transparent; 
+	border: none; 
+	padding: 0 14px; /* 恢复原版 padding */
+	height: 36px;    /* 核心修正：补回固定高度，撑起 Header */
+	color: var(--text-sub); 
+	cursor: pointer; 
+	font-size: 13px; 
+	font-weight: bold;
+	display: inline-flex; /* 核心修正：保证图标和文字垂直居中 */
+	align-items: center; 
+	gap: 6px;
+	border-radius: 50px;
+}
+.btn-ghost:hover { 
+	color: var(--primary); 
+	background: #FFF3E0; /* 补回原版的 hover 底色反馈 */
+}
+
+/* 同样修复保存按钮 */
+.btn-save { 
+	background: #4ECDC4; 
+	color: white; 
+	border: none; 
+	padding: 0 20px; 
+	height: 36px;       /* 核心修正：补回高度 */
+	border-radius: 50px; 
+	font-weight: bold; 
+	font-size: 13px; 
+	cursor: pointer; 
+	display: inline-flex; 
+	align-items: center; 
+	gap: 6px;
+	box-shadow: 0 4px 10px rgba(78, 205, 196, 0.3); /* 补回原版质感阴影 */
+}
+
